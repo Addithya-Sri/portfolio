@@ -53,52 +53,36 @@ const ENDPOINTS = [
 
 const SKILL_GROUPS = [
   {
-    title: 'cloud_platforms',
-    skills: [
-      { name: 'AWS', level: 95 },
-      { name: 'Azure', level: 75 },
-      { name: 'Google Cloud', level: 65 },
-    ],
+    title: 'infrastructure_automation',
+    skills: ['Ansible', 'Puppet', 'Terraform'],
   },
   {
-    title: 'infrastructure_as_code',
-    skills: [
-      { name: 'Terraform', level: 90 },
-      { name: 'Ansible', level: 80 },
-      { name: 'Pulumi', level: 60 },
-    ],
+    title: 'linux_systems',
+    skills: ['Linux', 'Debian', 'Bash', 'System Administration'],
   },
   {
     title: 'containers_orchestration',
-    skills: [
-      { name: 'Docker', level: 95 },
-      { name: 'Kubernetes', level: 88 },
-      { name: 'Helm', level: 78 },
-    ],
+    skills: ['Docker', 'Kubernetes', 'Helm'],
   },
   {
-    title: 'ci_cd',
-    skills: [
-      { name: 'GitHub Actions', level: 92 },
-      { name: 'ArgoCD', level: 80 },
-      { name: 'Jenkins', level: 70 },
-    ],
+    title: 'cloud_platforms',
+    skills: ['AWS'],
   },
   {
-    title: 'observability',
-    skills: [
-      { name: 'Prometheus', level: 85 },
-      { name: 'Grafana', level: 85 },
-      { name: 'ELK Stack', level: 68 },
-    ],
+    title: 'deployment_automation',
+    skills: ['Rundeck', 'Git', 'GitHub Actions', 'Argo CD'],
   },
   {
-    title: 'languages',
-    skills: [
-      { name: 'Python', level: 85 },
-      { name: 'Bash', level: 90 },
-      { name: 'Go', level: 58 },
-    ],
+    title: 'networking_security',
+    skills: ['NGINX', 'TLS/SSL', 'DNS', 'HashiCorp Vault'],
+  },
+  {
+    title: 'monitoring_observability',
+    skills: ['Grafana', 'Prometheus', 'System Troubleshooting'],
+  },
+  {
+    title: 'programming_scripting',
+    skills: ['Bash', 'Python', 'JavaScript', 'Java'],
   },
 ];
 
@@ -404,9 +388,6 @@ export default function Portfolio() {
           .cursor-blink, .status-dot { animation: none; }
         }
 
-        .skill-bar-track { background-color: var(--bg-elevated); }
-        .skill-bar-fill { background-color: var(--accent-cyan); }
-
         .endpoint-row:hover { background-color: var(--bg-elevated); }
 
         .tmux-bar { background-color: #0d1117; border-top: 1px solid var(--border-subtle); }
@@ -639,14 +620,9 @@ export default function Portfolio() {
                 <p className="font-term text-xs mb-4" style={{ color: 'var(--text-muted)' }}># {group.title}</p>
                 <div className="space-y-3">
                   {group.skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between text-sm mb-1.5 font-term">
-                        <span>{skill.name}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>{skill.level}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full skill-bar-track">
-                        <div className="h-1.5 rounded-full skill-bar-fill" style={{ width: `${skill.level}%` }} />
-                      </div>
+                    <div key={skill} className="flex gap-2 text-sm font-term" style={{ color: 'var(--text-secondary)' }}>
+                      <span style={{ color: 'var(--accent-cyan)' }}>›</span>
+                      <span>{skill}</span>
                     </div>
                   ))}
                 </div>
