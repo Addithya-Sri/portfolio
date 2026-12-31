@@ -137,7 +137,7 @@ const EXPERIENCE = [
       'Performing Linux server provisioning, OS migrations, and infrastructure maintenance',
       'Managing and troubleshooting Docker-based services across DEV, QA, and production environments',
       'Supporting NGINX deployments, authentication configurations, and TLS/SSL certificate management',
-      'Executed the end-to-end migration of [X] enterprise virtual machines from Debian 12 to Debian 13, preserving existing application modules, system configurations, service dependencies, and critical data while ensuring compatibility and operational continuity',
+      'Executed the end-to-end migration of 60 enterprise virtual machines from Debian 12 to Debian 13, preserving existing application modules, system configurations, service dependencies, and critical data while ensuring compatibility and operational continuity',
       'Managing virtual machine lifecycle operations, including provisioning and decommissioning',
       'Troubleshooting infrastructure, application connectivity, package dependencies, and configuration management issues',
       'Supporting infrastructure monitoring, secrets management, and operational reliability',
