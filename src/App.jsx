@@ -82,7 +82,7 @@ const SKILL_GROUPS = [
   },
   {
     title: 'programming_scripting',
-    skills: ['Bash', 'Python', 'JavaScript', 'Java'],
+    skills: ['Bash', 'Python'],
   },
 ];
 
