@@ -13,8 +13,8 @@ const PROFILE = {
   name: 'Sri Adithya',
   role: 'Cloud & DevOps Engineer',
   tagline:
-    "Infrastructure that doesn't page anyone at 3am. AWS, Kubernetes and Terraform, wired together with CI/CD and a healthy fear of manual steps.",
-  location: 'Neckarsulm, Germany (UTC+1)',
+    "I'm a DevOps & Cloud Automation Engineer passionate about building reliable, scalable, and secure infrastructure. With hands-on experience in enterprise environments, I focus on infrastructure automation, containerization, Linux systems, and cloud-native technologies to simplify operations and solve complex engineering challenges.",
+  location: 'Heidelberg, Germany (UTC+1)',
   email: 'sridharsriadithya@gmail.com',
   github: 'https://github.com/Addithya-Sri',
   linkedin: 'https://www.linkedin.com/in/sri-adithya/',
@@ -143,17 +143,34 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
-    hash: 'a3f9c12',
-    branch: 'HEAD -> main',
-    role: 'Senior Cloud & DevOps Engineer',
-    company: 'Nimbus Systems',
-    period: '2023 — present',
-    add: 1204,
-    del: 389,
+    id: 'working-student-1and1',
+    role: 'DevOps & Cloud Automation Engineer — Working Student',
+    company: '1&1 Mail & Media',
+    location: 'Karlsruhe, Germany',
+    period: 'March 2026 — Present',
     bullets: [
-      'Led migration of 30+ services from EC2 to Kubernetes (EKS)',
-      'Designed a multi-account AWS landing zone with reusable Terraform modules',
-      'Cut deployment lead time from ~2 hours to under 10 minutes',
+      'Automating infrastructure configuration and operational processes using Ansible, Puppet, and Rundeck',
+      'Performing Linux server provisioning, OS migrations, and infrastructure maintenance',
+      'Managing and troubleshooting Docker-based services across DEV, QA, and production environments',
+      'Supporting NGINX deployments, authentication configurations, and TLS/SSL certificate management',
+      'Contributing to Debian 13 migration and system modernization initiatives',
+      'Managing virtual machine lifecycle operations, including provisioning and decommissioning',
+      'Troubleshooting infrastructure, application connectivity, package dependencies, and configuration management issues',
+      'Supporting infrastructure monitoring, secrets management, and operational reliability',
+    ],
+    technologies: 'Linux, Debian, Ansible, Puppet, Docker, Rundeck, NGINX, Git, Grafana, Vault, Redis',
+  },
+  {
+    id: 'intern-1and1',
+    role: 'DevOps & Cloud Automation — Intern',
+    company: '1&1 Mail & Media',
+    location: 'Karlsruhe, Germany',
+    period: 'January 2026 — February 2026',
+    bullets: [
+      'Gained hands-on experience with enterprise infrastructure and production operations',
+      'Supported infrastructure automation and configuration management initiatives',
+      'Assisted with Linux system administration, containerized applications, and troubleshooting',
+      'Contributed to infrastructure migration and maintenance activities',
     ],
   },
   {
@@ -209,9 +226,9 @@ const EDUCATION = [
 
 const CERTS = [
   { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', year: '2025', logo: awsLogo, logoClass: 'h-5' },
-  { name: 'Certified Kubernetes Administrator (CKA)', issuer: 'CNCF', year: '2026', logo: kubernetesLogo, logoClass: 'h-9' },
-  { name: 'Certified Kubernetes Application Developer (CKAD)', issuer: 'CNCF', year: '2026', logo: kubernetesLogo, logoClass: 'h-9' },
-  { name: 'Claude Code 101', issuer: 'Anthropic', year: '2023', logo: claudeLogo, logoClass: 'h-8' },
+  { name: 'Certified Kubernetes Administrator (CKA)', issuer: 'CNCF', year: '2027', logo: kubernetesLogo, logoClass: 'h-9' },
+  { name: 'Certified Kubernetes Application Developer (CKAD)', issuer: 'CNCF', year: '2027', logo: kubernetesLogo, logoClass: 'h-9' },
+  { name: 'Claude Code 101', issuer: 'Anthropic', year: '2026', logo: claudeLogo, logoClass: 'h-8' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -529,13 +546,6 @@ export default function Portfolio() {
               and platforms that let teams ship without holding their breath.
             </p>
 
-            <h2 className="text-lg sm:text-xl font-semibold pt-2" style={{ color: 'var(--accent-cyan)' }}># currently</h2>
-            <ul className="space-y-1.5" style={{ color: 'var(--text-muted)' }}>
-              <li className="flex gap-2"><span style={{ color: 'var(--accent-amber)' }}>-</span>Migrating a fleet of services from EC2 to EKS</li>
-              <li className="flex gap-2"><span style={{ color: 'var(--accent-amber)' }}>-</span>Building reusable GitHub Actions workflows for the team</li>
-              <li className="flex gap-2"><span style={{ color: 'var(--accent-amber)' }}>-</span>Turning manual runbook steps into code, one at a time</li>
-            </ul>
-
             <h2 className="text-lg sm:text-xl font-semibold pt-2" style={{ color: 'var(--accent-cyan)' }}># based_in</h2>
             <p style={{ color: 'var(--text-muted)' }}>{PROFILE.location} — open to remote work</p>
           </div>
@@ -547,7 +557,7 @@ export default function Portfolio() {
           <div className="relative pl-7">
             <div className="absolute left-1 top-2 bottom-2 w-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
             {EXPERIENCE.map((job, i) => (
-              <div key={job.hash} className="relative mb-10 last:mb-0">
+              <div key={job.id || job.hash} className="relative mb-10 last:mb-0">
                 <div
                   className="absolute -left-6 top-1.5 w-2.5 h-2.5 rounded-full"
                   style={{
@@ -555,17 +565,21 @@ export default function Portfolio() {
                     border: '2px solid ' + (i === 0 ? 'var(--accent-cyan)' : 'var(--border-subtle)'),
                   }}
                 />
-                <p className="font-term text-sm mb-1" style={{ color: 'var(--text-muted)' }}>
-                  commit {job.hash}
-                  {job.branch && <span style={{ color: 'var(--accent-cyan)' }}> ({job.branch})</span>}
-                </p>
+                {job.hash && (
+                  <p className="font-term text-sm mb-1" style={{ color: 'var(--text-muted)' }}>
+                    commit {job.hash}
+                    {job.branch && <span style={{ color: 'var(--accent-cyan)' }}> ({job.branch})</span>}
+                  </p>
+                )}
                 <h3 className="font-semibold text-xl sm:text-2xl">{job.role}</h3>
                 <p className="text-base sm:text-lg mb-1 font-term" style={{ color: 'var(--accent-amber)' }}>{job.company} · {job.period}</p>
                 {job.location && <p className="text-sm mb-2 font-term" style={{ color: 'var(--text-muted)' }}>{job.location}</p>}
-                <p className="font-term text-sm mb-3">
-                  <span style={{ color: 'var(--accent-cyan)' }}>+{job.add}</span>{' '}
-                  <span style={{ color: 'var(--accent-red)' }}>−{job.del}</span>
-                </p>
+                {(job.add !== undefined || job.del !== undefined) && (
+                  <p className="font-term text-sm mb-3">
+                    {job.add !== undefined && <span style={{ color: 'var(--accent-cyan)' }}>+{job.add}</span>}{' '}
+                    {job.del !== undefined && <span style={{ color: 'var(--accent-red)' }}>−{job.del}</span>}
+                  </p>
+                )}
                 <ul className="space-y-2 text-base sm:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {job.bullets.map((b) => (
                     <li key={b} className="flex gap-2">
@@ -573,6 +587,11 @@ export default function Portfolio() {
                     </li>
                   ))}
                 </ul>
+                {job.technologies && (
+                  <p className="mt-4 font-term text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    <span style={{ color: 'var(--accent-cyan)' }}>Technologies:</span> {job.technologies}
+                  </p>
+                )}
               </div>
             ))}
           </div>
